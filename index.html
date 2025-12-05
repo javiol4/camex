@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMEX - Un mundo textil para tu negocio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #E91E63 0%, #2196F3 50%, #FF5722 100%);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 2em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .nav-links a:hover {
+            transform: scale(1.1);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #E91E63 0%, #2196F3 50%, #FF5722 100%);
+            padding: 150px 20px 100px;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background: white;
+            color: #E91E63;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #2196F3;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+            border-top: 5px solid;
+        }
+
+        .product-card:nth-child(1) { border-color: #8BC34A; }
+        .product-card:nth-child(2) { border-color: #E91E63; }
+        .product-card:nth-child(3) { border-color: #2196F3; }
+        .product-card:nth-child(4) { border-color: #FF5722; }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .product-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .facilita-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+            color: white;
+            border-radius: 20px;
+            margin: 60px 20px;
+        }
+
+        .facilita-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .facilita-text h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .facilita-features {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .facilita-features li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            font-size: 1.1em;
+        }
+
+        .facilita-features li:before {
+            content: "✓ ";
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .about-section {
+            background: #f5f5f5;
+            padding: 60px 20px;
+            border-radius: 20px;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #FF5722 0%, #E91E63 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 20px;
+        }
+
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-button {
+            background: white;
+            color: #E91E63;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .social-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .facilita-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">CAMEX</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#facilita">FACILITA</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>Un mundo textil para tu negocio</h1>
+        <p>Soluciones textiles B2B en Santa Cruz, Bolivia</p>
+        <a href="#contacto" class="cta-button">Contáctanos</a>
+    </section>
+
+    <div class="container">
+        <section id="productos" class="section">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🧵</div>
+                    <h3>Cola de Rata</h3>
+                    <p>Amplia variedad de colores y grosores para tus proyectos textiles.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🎀</div>
+                    <h3>Cintas Satinadas</h3>
+                    <p>Cintas de alta calidad en múltiples colores y anchos.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🧶</div>
+                    <h3>Hilos</h3>
+                    <p>Hilos resistentes y versátiles para todo tipo de aplicaciones.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🌿</div>
+                    <h3>Yute</h3>
+                    <p>Productos naturales de yute para decoración y artesanía.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="facilita" class="facilita-section">
+        <div class="facilita-content">
+            <div class="facilita-text">
+                <h2>🤖 FACILITA</h2>
+                <h3>Tu Agente Autónomo de Ventas</h3>
+                <p>Presentamos FACILITA, nuestro agente inteligente especializado en ventas B2B textiles, diseñado específicamente para revolucionar la manera en que atendemos a nuestros clientes.</p>
+                <ul class="facilita-features">
+                    <li>Conoce todo nuestro catálogo de productos al detalle</li>
+                    <li>Entrenado con nuestra base de clientes frecuentes</li>
+                    <li>Aplica automáticamente nuestras reglas comerciales</li>
+                    <li>Disponible 24/7 para atender tus consultas</li>
+                    <li>Respuestas rápidas y precisas sobre stock y precios</li>
+                    <li>Agiliza tu proceso de compra con atención personalizada</li>
+                </ul>
+            </div>
+            <div class="facilita-visual">
+                <div style="background: rgba(255,255,255,0.1); padding: 40px; border-radius: 15px; backdrop-filter: blur(10px);">
+                    <h3 style="text-align: center; margin-bottom: 20px;">Atención Inteligente</h3>
+                    <p style="text-align: center; font-size: 1.1em;">FACILITA aprende constantemente de cada interacción para brindarte el mejor servicio posible, combinando tecnología de punta con el conocimiento profundo del sector textil.</p>
+                    <div style="text-align: center; margin-top: 30px;">
+                        <a href="https://gemini.google.com/gem/13PYsHljkioSx6YqBJ_2kcyxyofgl4YdT?usp=sharing" target="_blank" class="facilita-bot-button">
+                            💬 Chatear con FACILITA
+                        </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="section about-section">
+            <h2 class="section-title">Sobre CAMEX</h2>
+            <p style="text-align: center; font-size: 1.2em; max-width: 800px; margin: 0 auto;">
+                Somos una PyME del sector textil establecida en Santa Cruz, Bolivia. Nos especializamos en la comercialización de productos textiles de calidad, atendiendo principalmente a mercerías, bazares y negocios del rubro. Nuestro compromiso es ofrecer productos de excelencia con un servicio personalizado que entiende las necesidades de tu negocio.
+            </p>
+        </section>
+    </div>
+
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2>Conéctate con CAMEX</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">Estamos aquí para impulsar tu negocio</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/camextextil/?locale=es_LA" target="_blank" class="social-button">
+                    📘 Síguenos en Facebook
+                </a>
+            </div>
+            <p style="margin-top: 40px; font-size: 1.1em;">📍 Santa Cruz, Bolivia</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 CAMEX - Un mundo textil para tu negocio. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
